@@ -1,0 +1,104 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #800080, #800080);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+img {
+    width: 300px;
+    max-height: 300px;
+    object-fit: fill; 
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* تنسيق الحاوية للأيقونة والمدخل */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding: 0 10px;
+    width: 90%;
+    margin-right: auto;
+    margin-left: auto;
+    box-sizing: border-box;
+    overflow: hidden;
+
+}
+
+.input-group i {
+    color: #555;
+    margin-left: 10px;
+    font-size: 18px;
+    width: 25px;
+}
+.input-group:focus-within{
+border-color: blue;
+
+}
+
+input, select {
+    flex: 1;
+    padding: 12px 5px;
+    border: none;
+    outline: none;
+   
+    font-size: 16px;
+    background: transparent;
+    font-family: 'Cairo', sans-serif;
+}
+button{
+
+width: 30%;
+ background: linear-gradient(135deg, #800080, #800080);
+color: #fff;
+border-radius: 8px;
+padding: 10px;
+cursor: pointer;
+margin: 5px 1%;
+transition: 0.3s;
+font-size: 16px;
+
+}
+
+button:hover{
+
+opacity: 0.8;
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+

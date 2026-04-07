@@ -1,0 +1,109 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style10.css">
+<title>تسجيل البيانات</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta property="og:title" content="تسجيل البيانات">
+<meta property="og:description" content="سجل بياناتك بسهولة الآن">
+<meta property="og:image" content="C:\Users\PoWeR\Desktop\my-web-project\course\el.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:title" content="تسجيل البيانات">
+<meta name="twitter:description" content="سجل بياناتك بسهولة الآن">
+<meta name="twitter:image" content="C:\Users\PoWeR\Desktop\my-web-project\course\el.jpg">
+
+</head>
+<body>
+    <div class="container">
+        <img src="C:\Users\PoWeR\Desktop\my-web-project\course\el.jpg">
+
+        <h2>تسجيل البيانات</h2>
+       
+    <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="fullName" placeholder="الاسم ثلاثي">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-phone"></i>
+        <input type="tel" id="userNumber" placeholder="رقمك (11 number)" pattern="[0-9]*">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-phone-volume"></i>
+        <input type="tel" id="parentNumber" placeholder="رقم ولي الأمر (11 number)" pattern="[0-9]*">
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <select id="stage">
+            <option value="">اختار المرحلة</option>
+            <option value="ثانوي">ثانوية عامه</option>
+            <option value="بكالوريا">بكالوريا</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-location-dot"></i>
+        <select id="location">
+            <option value="">اختار المقر</option>
+            <option value="الهياتم"> شكري الكوتلي</option>
+            <option value="المحله"> المنشيه المحله الكبري </option>
+        </select>
+    </div>
+    
+   <h3>⚠️ وتأكيد الحجز في المقر في الميعاد اللي هتتبلغ بيه، وبالتوفيق إن شاء الله ⚠️</h3>
+   <button onclick="sendWhatsApp()">احجز الان</button>
+    </div>
+      </div>
+    <script>
+        function isValidNumber(num){
+       return /^[0-9]{11}$/.test(num);
+        
+        }
+        function isValidName(name){
+            let parts = name.trim().split(" ");
+        return parts.length ===3 && parts.every(p => p.length > 1);
+
+        }
+
+        function sendWhatsApp(){
+        let name = document.getElementById("fullName").value.trim();
+        let user = document.getElementById("userNumber").value.trim();
+        let parent = document.getElementById("parentNumber").value.trim();
+        let stage = document.getElementById("stage").value;
+        let location = document.getElementById("location").value;
+
+        if(!name || !user || !parent || !stage || !location ){
+            alert("من فضلك املي البيانات");
+            return;
+        }
+        if(!isValidName(name)){
+            alert("من فضلك اكتب الاسم ثلاثي");
+            return;
+        }
+        if(!isValidNumber(user) || !isValidNumber(parent)){
+            alert("من فضلك لازم يكون 11 رقم بلظبط");
+            return;
+        }
+        let phoneNumber = "201271264631";
+        let message = 
+    "تسجيل جديد:%0A" +
+"الاسم: " + name + "%0A" +
+"رقم الطالب: " + user + "%0A" +
+"رقم ولي الأمر: " + parent + "%0A" +
+"المرحلة: " + stage + "%0A" +
+"المقر: " + location;
+        
+        
+    let url = `https://wa.me/${phoneNumber}?text=${message}`;
+    window.open(url, "_blank");
+
+        }
+
+    </script>
+  
+</body>
+</html>
